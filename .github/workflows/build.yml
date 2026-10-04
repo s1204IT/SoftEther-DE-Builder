@@ -14,7 +14,7 @@ jobs:
     steps:
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           repository: SoftEtherVPN/SoftEtherVPN
           submodules: true
@@ -39,7 +39,7 @@ jobs:
           echo "arch=${ARCH_MAP[${{ matrix.os }}]}" >> $GITHUB_ENV
 
       - name: Upload
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: SoftEtherVPN-${{ env.arch }}@${{ env.commit }}
           path: build/*.deb
